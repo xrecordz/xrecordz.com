@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>DOMI — Watch</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --red: #e0112b;
+        --blue: #2f6bff;
+        --bg: #0b0b0d;
+        --surface: #141417;
+        --ink: #f4f2ee;
+        --ink-dim: rgba(244, 242, 238, 0.62);
+        --line: rgba(244, 242, 238, 0.14);
+        --btn-ink: #ffffff;
+      }
+      @media (prefers-color-scheme: light) {
+        :root {
+          --bg: #f6f5f2;
+          --surface: #ffffff;
+          --ink: #111114;
+          --ink-dim: rgba(17, 17, 20, 0.6);
+          --line: rgba(17, 17, 20, 0.14);
+          --btn-ink: #ffffff;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+        line-height: 1.5;
+        min-height: 100vh;
+      }
+      .wrap {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 40px 20px 64px;
+      }
+      .eyebrow {
+        font-family: "Oswald", system-ui, sans-serif;
+        font-weight: 600;
+        font-size: 13px;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: var(--red);
+        margin: 0 0 8px;
+      }
+      h1 {
+        font-family: "Oswald", system-ui, sans-serif;
+        font-weight: 700;
+        font-size: clamp(56px, 12vw, 120px);
+        line-height: 0.95;
+        letter-spacing: 0.01em;
+        margin: 0 0 12px;
+        text-transform: uppercase;
+      }
+      .lede {
+        font-size: 17px;
+        color: var(--ink-dim);
+        margin: 0 0 28px;
+        max-width: 56ch;
+      }
+      .listen-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+        margin-bottom: 48px;
+      }
+      .btn-listen {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--red);
+        color: var(--btn-ink);
+        font-family: "Oswald", system-ui, sans-serif;
+        font-weight: 600;
+        font-size: 17px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        text-decoration: none;
+        padding: 16px 28px;
+        border-radius: 6px;
+        border: none;
+      }
+      .btn-listen:hover { filter: brightness(1.08); }
+      .btn-listen:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+      .listen-note { color: var(--ink-dim); font-size: 14px; }
+      .listen-note a { color: inherit; }
+
+      .video { margin: 0 0 44px; }
+      .video-head {
+        display: flex;
+        align-items: baseline;
+        gap: 14px;
+        margin-bottom: 12px;
+      }
+      .num {
+        font-family: "Oswald", system-ui, sans-serif;
+        font-weight: 700;
+        font-size: 15px;
+        letter-spacing: 0.08em;
+        color: var(--btn-ink);
+        background: var(--red);
+        border-radius: 4px;
+        padding: 3px 10px;
+        flex: none;
+      }
+      .video-title {
+        font-family: "Oswald", system-ui, sans-serif;
+        font-weight: 600;
+        font-size: clamp(21px, 4.6vw, 30px);
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+        line-height: 1.15;
+        margin: 0;
+      }
+      .video-meta {
+        color: var(--ink-dim);
+        font-size: 14px;
+        margin: 6px 0 0;
+      }
+      .player {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        background: #000;
+        border-radius: 10px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+      }
+      .player iframe {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+      .thumb {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .play-btn {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(0, 0, 0, 0.35);
+        border: none;
+        padding: 0;
+        cursor: pointer;
+        width: 100%;
+        height: 100%;
+      }
+      .play-btn:focus-visible { outline: 3px solid var(--blue); outline-offset: -3px; }
+      .play-disc {
+        width: 76px;
+        height: 76px;
+        border-radius: 50%;
+        background: var(--red);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.15s ease;
+      }
+      .play-btn:hover .play-disc { transform: scale(1.06); }
+      .play-disc svg { width: 28px; height: 28px; fill: #fff; margin-left: 4px; }
+      @media (prefers-reduced-motion: reduce) {
+        .play-disc { transition: none; }
+        .play-btn:hover .play-disc { transform: none; }
+      }
+
+      footer {
+        margin-top: 56px;
+        padding-top: 24px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 24px;
+        align-items: baseline;
+        justify-content: space-between;
+        font-size: 14px;
+        color: var(--ink-dim);
+      }
+      footer strong {
+        font-family: "Oswald", system-ui, sans-serif;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--ink);
+        font-size: 15px;
+      }
+      footer a { color: var(--red); text-decoration: none; }
+      footer a:hover { text-decoration: underline; }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <p class="eyebrow">DOMI</p>
+      <h1>Watch</h1>
+
+      <div class="listen-row">
+        <a class="btn-listen" href="https://ffm.to/domi" target="_blank" rel="noopener">Listen to Bella Ciao</a>
+        <span class="listen-note">The 33 track debut album, on all platforms — <a href="https://ffm.to/domi" target="_blank" rel="noopener">ffm.to/domi</a></span>
+      </div>
+
+      <section class="video" id="london">
+        <div class="video-head">
+          <span class="num">01</span>
+          <h2 class="video-title">Bella Ciao: The Partysans Rave</h2>
+        </div>
+        <p class="video-meta">Dalston Den, London · October 10, 2026</p>
+        <div class="player" data-video="uq3gBYH3ayM"></div>
+      </section>
+
+      <section class="video" id="private-jet">
+        <div class="video-head">
+          <span class="num">02</span>
+          <h2 class="video-title">DJ set on a private jet</h2>
+        </div>
+        <p class="video-meta">DJ set</p>
+        <div class="player" data-video="CnDaftOU7Cw"></div>
+      </section>
+
+      <section class="video" id="woods">
+        <div class="video-head">
+          <span class="num">03</span>
+          <h2 class="video-title">DJ set into the woods</h2>
+        </div>
+        <p class="video-meta">DJ set</p>
+        <div class="player" data-video="9E0-UOYXYKM"></div>
+      </section>
+
+      <section class="video" id="kitchen">
+        <div class="video-head">
+          <span class="num">04</span>
+          <h2 class="video-title">DJ set in the kitchen</h2>
+        </div>
+        <p class="video-meta">DJ set</p>
+        <div class="player" data-video="DytI3bNKfEU"></div>
+      </section>
+
+      <footer>
+        <strong>DOMI</strong>
+        <span><a href="https://www.instagram.com/domi.xrz" target="_blank" rel="noopener">@domi.xrz</a> · <a href="https://xrecordz.com" target="_blank" rel="noopener">X RECORDZ — xrecordz.com</a></span>
+      </footer>
+    </main>
+
+    <script>
+      (function () {
+        var players = document.querySelectorAll(".player[data-video]");
+        Array.prototype.forEach.call(players, function (el) {
+          var id = el.getAttribute("data-video");
+
+          var img = document.createElement("img");
+          img.className = "thumb";
+          img.alt = "";
+          img.loading = "lazy";
+          img.src = "https://i.ytimg.com/vi/" + id + "/maxresdefault.jpg";
+          img.onerror = function () {
+            // If the high-res thumbnail is missing, fall back to the
+            // standard thumbnail; if that fails too, the dark tile and
+            // play button still work.
+            img.onerror = function () { img.remove(); };
+            img.src = "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg";
+          };
+
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "play-btn";
+          btn.setAttribute("aria-label", "Play video");
+          btn.innerHTML =
+            '<span class="play-disc">' +
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>' +
+            "</span>";
+
+          btn.addEventListener("click", function () {
+            var frame = document.createElement("iframe");
+            // Privacy-enhanced (youtube-nocookie) embed host: links inside
+            // this player resolve to youtube-nocookie.com instead of
+            // youtube.com, so phone browsers and in-app webviews do not
+            // hand playback off to the YouTube app. playsinline keeps iOS
+            // from forcing the native fullscreen player.
+            frame.src =
+              "https://www.youtube-nocookie.com/embed/" +
+              id +
+              "?autoplay=1&playsinline=1&rel=0&modestbranding=1";
+            frame.title = "YouTube video player";
+            frame.referrerPolicy = "strict-origin-when-cross-origin";
+            frame.allow =
+              "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture";
+            frame.allowFullscreen = true;
+            el.innerHTML = "";
+            el.appendChild(frame);
+          });
+
+          el.appendChild(img);
+          el.appendChild(btn);
+        });
+      })();
+    </script>
+  </body>
+</html>
+<script async src="/.netlify/scripts/ar" data-netlify-deploy-id="6b1dfc6ec23a3045167f50ad" data-netlify-site-id="03efd7c1-606d-42cc-b634-886fcd6348e4" data-agent-runner-id="6b1dfc23a145062328437c58"></script>
+<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="03efd7c1-606d-42cc-b634-886fcd6348e4" data-app-host="app.netlify.com" data-account-tier="free"></script>
